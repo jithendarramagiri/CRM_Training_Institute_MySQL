@@ -90,7 +90,6 @@ Add your own MySQL Workbench screenshots to the `screenshots/` folder using the 
 
 ![SQL query and report output](screenshots/report-output.png)
 
-> **Note:** These are image placeholders. Create a `screenshots` folder in your repository and save your actual screenshots with the exact filenames shown above. Until you add them, GitHub will show broken-image placeholders.
 
 ## 📊 SQL Concepts Demonstrated
 

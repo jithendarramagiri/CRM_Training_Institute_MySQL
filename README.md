@@ -81,7 +81,10 @@ Add your own MySQL Workbench screenshots to the `screenshots/` folder using the 
 
 ### 3. Course and counselor records
 
-![Course and counselor records](screenshots/courses-counselors.png)
+![Course records](screenshots/courses.png)
+
+![Counselors records](screenshots/counselors.png)
+
 
 ### 4. Query and report output
 

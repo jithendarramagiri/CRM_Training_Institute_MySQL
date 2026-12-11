@@ -1,10 +1,3 @@
--- ============================================================
--- CRM FOR TRAINING INSTITUTE
--- MySQL 8.0+ | Educational project | Simulated data
--- Run this entire file in MySQL Workbench.
--- ============================================================
-
-DROP DATABASE IF EXISTS training_institute_crm;
 CREATE DATABASE training_institute_crm;
 USE training_institute_crm;
 
@@ -121,9 +114,7 @@ CREATE TABLE lead_conversions (
     CONSTRAINT fk_conversion_counselor FOREIGN KEY (counselor_id) REFERENCES counselors(counselor_id)
 );
 
--- ============================================================
--- SAMPLE DATA (10+ records in major tables)
--- ============================================================
+-- sample Data--
 
 INSERT INTO counselors (first_name,last_name,email,phone,hire_date,employment_status) VALUES
 ('Ananya','Rao','ananya.rao@skillpath.test','9000000001','2023-04-10','Active'),
@@ -254,9 +245,9 @@ INSERT INTO lead_conversions (lead_id,counselor_id,conversion_date,conversion_ch
 (5,4,'2026-02-14','Phone','Converted after frontend demo'),
 (8,6,'2026-02-16','In-person','Converted after security workshop');
 
--- ============================================================
--- PRACTICAL SQL QUERIES (10+ core queries)
--- ============================================================
+
+-- PRACTICAL SQL QUERIES (10+ core queries)--
+
 
 -- Q1 SELECT + WHERE: active leads
 SELECT lead_id, CONCAT(first_name,' ',last_name) AS student_name, source, lead_status
@@ -314,9 +305,9 @@ SELECT lead_id, first_name, last_name, interested_course_id
 FROM student_leads
 WHERE interested_course_id IN (SELECT course_id FROM courses WHERE course_fee > (SELECT AVG(course_fee) FROM courses));
 
--- ============================================================
--- 10 PRACTICAL JOIN QUERIES
--- ============================================================
+
+-- 10 PRACTICAL JOIN QUERIES ==
+
 
 -- JOIN 1 INNER JOIN: leads and interested course
 SELECT l.lead_id, l.first_name, c.course_name
@@ -384,9 +375,8 @@ JOIN student_leads l ON a.lead_id=l.lead_id
 LEFT JOIN fee_payments p ON e.enrollment_id=p.enrollment_id
 GROUP BY e.enrollment_id,l.first_name,e.agreed_fee;
 
--- ============================================================
--- 5 PRACTICAL SUBQUERIES
--- ============================================================
+
+-- 5 PRACTICAL SUBQUERIES ---
 
 -- SUBQUERY 1: leads interested in courses costing more than average
 SELECT lead_id, first_name, last_name
@@ -425,9 +415,8 @@ SELECT MAX(course_fee) AS second_highest_course_fee
 FROM courses
 WHERE course_fee < (SELECT MAX(course_fee) FROM courses);
 
--- ============================================================
--- BUSINESS REPORTS (5)
--- ============================================================
+
+-- BUSINESS REPORTS --
 
 -- REPORT 1: Daily inquiry report
 SELECT inquiry_date, COUNT(*) AS total_inquiries,
@@ -476,9 +465,8 @@ LEFT JOIN student_enrollments e ON b.batch_id=e.batch_id
 GROUP BY c.course_id,c.course_name
 ORDER BY total_enrollments DESC,c.course_name;
 
--- ============================================================
--- VIEWS (minimum 2)
--- ============================================================
+-- VIEWS (minimum 2) --
+
 
 CREATE VIEW vw_lead_details AS
 SELECT l.lead_id, CONCAT(l.first_name,' ',l.last_name) AS student_name,
@@ -505,9 +493,9 @@ GROUP BY e.enrollment_id,l.first_name,l.last_name,c.course_name,e.agreed_fee;
 SELECT * FROM vw_lead_details;
 SELECT * FROM vw_student_fee_balance WHERE balance_amount > 0;
 
--- ============================================================
--- TRANSACTIONS: COMMIT and ROLLBACK
--- ============================================================
+
+
+-- TRANSACTIONS: COMMIT and ROLLBACK--
 
 -- COMMIT example: payment is saved permanently.
 START TRANSACTION;
@@ -523,9 +511,8 @@ INSERT INTO fee_payments
 VALUES (5,'2026-04-02',500,'Cash','Successful','TXN-CRM-ROLLBACK-001');
 ROLLBACK;
 
--- ============================================================
--- STORED PROCEDURES (additional practice)
--- ============================================================
+
+-- STORED PROCEDURES --
 
 DELIMITER //
 CREATE PROCEDURE GetLeadsByStatus(IN p_status VARCHAR(20))
@@ -552,9 +539,7 @@ DELIMITER ;
 CALL GetLeadsByStatus('Interested');
 CALL GetEnrollmentFeeSummary(1);
 
--- ============================================================
--- TRIGGER: prevent payment greater than outstanding balance
--- ============================================================
+-- TRIGGER: prevent payment greater than outstanding balance--
 
 DELIMITER //
 CREATE TRIGGER trg_validate_payment
@@ -575,9 +560,9 @@ BEGIN
 END //
 DELIMITER ;
 
--- ============================================================
--- INDEXES + PERFORMANCE CHECK
--- ============================================================
+
+-- INDEXES + PERFORMANCE CHECK --
+
 
 CREATE INDEX idx_leads_inquiry_date ON student_leads(inquiry_date);
 CREATE INDEX idx_leads_status ON student_leads(lead_status);
